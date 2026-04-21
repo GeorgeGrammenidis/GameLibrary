@@ -1,0 +1,72 @@
+﻿@{
+    var user = ViewBag.User;
+    var favorites = ViewBag.Favorites as List<Game>;
+}
+
+<h2>Profile</h2>
+
+@if (user != null)
+{
+    <h5>Username: @user.Username</h5>
+    <h5>Password: @user.Password</h5>
+
+    @if (!string.IsNullOrEmpty(user.Caption))
+    {
+        <h5>Caption:</h5>
+        <p>@user.Caption</p>
+    }
+    else
+    {
+        <h5>No caption yet</h5>
+    }
+
+
+    <hr />
+
+    <h4>Change Username</h4>
+    <form asp-controller="Profile" asp-action="UpdateUsername" method="post">
+        <input type="text" name="username" placeholder="New username" />
+        <button type="submit">Update Username</button>
+    </form>
+
+    <hr />
+
+    <h4>Change Password</h4>
+    <form asp-controller="Profile" asp-action="UpdatePassword" method="post">
+        <input type="password" name="password" placeholder="New password" />
+        <button type="submit">Update Password</button>
+    </form>
+
+    <hr />
+
+    <h4>Change Caption</h4>
+    <form asp-controller="Profile" asp-action="UpdateCaption" method="post">
+        <textarea name="caption" rows="3" style="width:100%;">@user.Caption</textarea>
+        <br />
+        <button type="submit">Update Caption</button>
+    </form>
+
+    <hr />
+
+    <h4>Favorite Games</h4>
+
+    @if (favorites != null && favorites.Count > 0)
+    {
+        foreach (var game in favorites)
+        {
+            <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+                <strong>@game.name</strong><br />
+                <span>@game.platform</span> — <span>@game.year</span>
+
+                <form asp-controller="Profile" asp-action="RemoveFavorite" method="post" style="margin-top:5px;">
+                    <input type="hidden" name="gameId" value="@game.id" />
+                    <button type="submit">Remove</button>
+                </form>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No favorite games.</p>
+    }
+}

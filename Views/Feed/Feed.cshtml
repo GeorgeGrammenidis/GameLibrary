@@ -1,0 +1,30 @@
+﻿@model dynamic
+
+<h2>Friends Activity Feed</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No recent friend activity.</p>
+}
+else
+{
+    foreach (var post in Model)
+    {
+        <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+            <h3>@post.Username rated:</h3>
+
+            <h4>
+                <a asp-controller="Dashboard" asp-action="Game" asp-route-id="@post.GameId">
+                    @post.GameName
+                </a>
+            </h4>
+
+            <p><strong>Score:</strong> @post.Score / 5</p>
+
+            @if (!string.IsNullOrEmpty(post.Review))
+            {
+                <p><strong>Review:</strong> @post.Review</p>
+            }
+        </div>
+    }
+}

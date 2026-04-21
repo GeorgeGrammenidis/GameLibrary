@@ -1,0 +1,28 @@
+﻿@model List<GameLibrary.Models.Game>
+<h2>Your Bucket List</h2>
+<h4>Total Games in Bucket List: @ViewBag.TotalBucketGames</h4>
+
+@if (!Model.Any())
+{
+    <p>You have no games in your bucket list.</p>
+}
+else
+{
+    foreach (var game in Model)
+    {
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <a asp-controller="Dashboard" asp-action="Game" asp-route-id="@game.id">
+                @game.name
+            </a>
+            <p>Year: @game.year</p>
+            <p>Platform: @game.platform</p>
+            <p>Genre: @game.genre</p>
+            <p>Publisher: @game.publisher</p>
+
+            <form asp-controller="BucketList" asp-action="Remove" method="post">
+                <input type="hidden" name="gameId" value="@game.id" />
+                <button type="submit">Remove</button>
+            </form>
+        </div>
+    }
+}

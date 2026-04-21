@@ -1,0 +1,34 @@
+﻿@model dynamic
+
+<h2>Your Library</h2>
+<h4>Total Games Played: @ViewBag.TotalGames</h4>
+
+
+@if (Model.Count==0)
+{
+    <p>You haven't rated any games yet.</p>
+}
+else
+{
+    foreach (var entry in Model)
+    {
+        var game = entry.Game;
+
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <a asp-controller="Dashboard" asp-action="Game" asp-route-id="@game.id">
+                @game.name
+            </a>
+
+            <p><strong>Your Score:</strong> @entry.score / 5</p>
+            <p>Year: @game.year</p>
+            <p>Console: @game.platform</p>
+            <p>Genre: @game.genre</p>
+            <p>Publisher: @game.publisher</p>
+
+            <form asp-controller="Library" asp-action="Remove" method="post" style="margin-top:5px;">
+                <input type="hidden" name="gameId" value="@game.id" />
+                <button type="submit">Remove</button>
+            </form>
+        </div>
+    }
+}

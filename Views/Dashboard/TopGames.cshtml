@@ -1,0 +1,42 @@
+﻿@model dynamic
+
+<h2>Top 50 Games (Bayesian Ranked)</h2>
+
+<p>
+    Minimum Votes Threshold: @ViewBag.MinVotes <br />
+    Global Average Rating: @ViewBag.GlobalAverage.ToString("0.00")
+</p>
+
+@if (Model.Count == 0)
+{
+    <p>No ratings available yet.</p>
+}
+else
+{
+    int rank = 1;
+
+    foreach (var entry in Model)
+    {
+        var game = entry.Game;
+
+        <div style="border:1px solid #ccc; padding:12px; margin-bottom:12px;">
+            <h3>
+                #@rank —
+                <a asp-controller="Dashboard" asp-action="Game" asp-route-id="@game.id">
+                    @game.name
+                </a>
+            </h3>
+
+            <p><strong>Weighted Score:</strong> @entry.WeightedScore.ToString("0.000")</p>
+            <p><strong>Average Rating:</strong> @entry.AvgRating.ToString("0.00") / 5</p>
+            <p><strong>Ratings Count:</strong> @entry.VoteCount</p>
+
+            <p>Year: @game.year</p>
+            <p>Platform: @game.platform</p>
+            <p>Genre: @game.genre</p>
+            <p>Publisher: @game.publisher</p>
+        </div>
+
+        rank++;
+    }
+}

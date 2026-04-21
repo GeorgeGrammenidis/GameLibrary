@@ -1,0 +1,26 @@
+﻿@model List<Game>
+
+<h2>Recommended For You</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No recommendations yet. Rate more games to improve suggestions.</p>
+}
+else
+{
+    foreach (var game in Model)
+    {
+        <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+            <h3>
+                <a asp-controller="Dashboard" asp-action="Game" asp-route-id="@game.id">
+                    @game.name
+                </a>
+            </h3>
+
+            <p>Year: @game.year</p>
+            <p>Console: @game.platform</p>
+            <p>Genre: @game.genre</p>
+            <p>Publisher: @game.publisher</p>
+        </div>
+    }
+}

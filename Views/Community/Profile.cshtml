@@ -1,0 +1,131 @@
+﻿@{
+    var user = ViewBag.User;
+    var favorites = ViewBag.Favorites;
+    var bucketList = ViewBag.BucketList;
+    var library = ViewBag.Library;
+    var reviews = ViewBag.Reviews;
+}
+
+<h2>@user.Username's Profile</h2>
+
+<form asp-controller="Community" asp-action="SendRequest" method="post">
+    <input type="hidden" name="receiverId" value="@user.id" />
+    <button type="submit">Send Friend Request</button>
+</form>
+
+
+<hr />
+
+<h4>Favorite Games</h4>
+
+@if (favorites.Count == 0)
+{
+    <p>No favorites yet.</p>
+}
+else
+{
+    foreach (var game in favorites)
+    {
+        <p>
+            <a asp-controller="Dashboard"
+               asp-action="Game"
+               asp-route-id="@game.id">
+                @game.name
+            </a>
+        </p>
+    }
+}
+
+<hr />
+
+<div style="margin-top:20px;">
+    <button onclick="showSection('bucket')">Bucket List</button>
+    <button onclick="showSection('library')">Library</button>
+    <button onclick="showSection('reviews')">Reviews</button>
+</div>
+
+<hr />
+
+<div id="bucket" class="profile-section" style="display:none;">
+    <h4>Bucket List</h4>
+
+    @if (bucketList.Count == 0)
+    {
+        <p>No bucket list games.</p>
+    }
+    else
+    {
+        foreach (var game in bucketList)
+        {
+            <p>
+                <a asp-controller="Dashboard"
+                   asp-action="Game"
+                   asp-route-id="@game.id">
+                    @game.name
+                </a>
+            </p>
+        }
+    }
+</div>
+
+
+<div id="library" class="profile-section" style="display:none;">
+    <h4>Library</h4>
+
+    @if (library.Count == 0)
+    {
+        <p>No rated games.</p>
+    }
+    else
+    {
+        foreach (var entry in library)
+        {
+            <p>
+                <a asp-controller="Dashboard"
+                   asp-action="Game"
+                   asp-route-id="@entry.Game.id">
+                    @entry.Game.name
+                </a>
+                — Score: @entry.Score
+            </p>
+        }
+    }
+</div>
+
+
+<div id="reviews" class="profile-section" style="display:none;">
+    <h4>Reviews</h4>
+
+    @if (reviews.Count == 0)
+    {
+        <p>No reviews.</p>
+    }
+    else
+    {
+        foreach (var r in reviews)
+        {
+            <div style="border-bottom:1px solid #ccc; margin-bottom:12px;">
+                <h5>
+                    <a asp-controller="Dashboard"
+                       asp-action="Game"
+                       asp-route-id="@r.GameId">
+                        @r.GameName
+                    </a>
+                </h5>
+
+                <p><strong>Score:</strong> @r.Score / 5</p>
+                <p>@r.Review</p>
+            </div>
+        }
+    }
+</div>
+
+
+<script>
+    function showSection(sectionId) {
+        document.querySelectorAll('.profile-section')
+            .forEach(div => div.style.display = 'none');
+
+        document.getElementById(sectionId).style.display = 'block';
+    }
+</script>

@@ -1,0 +1,83 @@
+﻿@model List<User>
+
+<h2>Community</h2>
+
+<form method="get">
+    <input type="text" name="searchTerm" placeholder="Search users..."
+           value="@ViewBag.SearchTerm" />
+    <button type="submit">Search</button>
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    @foreach (var u in Model)
+    {
+        <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+            <h2>
+                <a asp-controller="Community" asp-action="Profile" asp-route-userId="@u.id">
+                    @u.Username
+                </a>
+            </h2>
+
+            <form asp-controller="Community" asp-action="SendRequest" method="post">
+                <input type="hidden" name="receiverId" value="@u.id" />
+                <button type="submit">Send Friend Request</button>
+            </form>
+        </div>
+    }
+}
+else if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+{
+    <p>No users found.</p>
+}
+
+<h3>Pending Friend Requests</h3>
+
+@if (ViewBag.PendingRequests == null || ViewBag.PendingRequests.Count == 0)
+{
+    <p>No pending requests.</p>
+}
+else
+{
+    foreach (var req in ViewBag.PendingRequests)
+    {
+        <div style="border:1px solid #ccc; padding:8px; margin-bottom:6px;">
+            <strong>@req.Username</strong>
+
+            <form asp-action="AcceptRequest" method="post" style="display:inline;">
+                <input type="hidden" name="senderId" value="@req.id" />
+                <button type="submit">Accept</button>
+            </form>
+
+            <form asp-action="DeclineRequest" method="post" style="display:inline;">
+                <input type="hidden" name="senderId" value="@req.id" />
+                <button type="submit">Decline</button>
+            </form>
+        </div>
+    }
+}
+
+<h3>Your Friends</h3>
+
+@if (ViewBag.Friends == null || ViewBag.Friends.Count == 0)
+{
+    <p>No friends yet.</p>
+}
+else
+{
+    foreach (var friend in ViewBag.Friends)
+    {
+        <div style="border:1px solid #ccc; padding:8px; margin-bottom:6px;">
+            <a asp-controller="Community"
+               asp-action="Profile"
+               asp-route-userId="@friend.id">
+                @friend.Username
+            </a>
+
+            <form asp-action="RemoveFriend" method="post" style="display:inline;">
+                <input type="hidden" name="friendId" value="@friend.id" />
+                <button type="submit">Remove Friend</button>
+            </form>
+        </div>
+    }
+}

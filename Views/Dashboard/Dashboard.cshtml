@@ -1,0 +1,65 @@
+﻿@model List<dynamic>
+
+
+<h2>Game Search</h2>
+
+<form method="get" asp-controller="Dashboard" asp-action="Dashboard">
+    <input type="text" name="searchTerm" placeholder="Search games..."
+           value="@ViewBag.SearchTerm" />
+    <button type="submit">Search</button>
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div style="margin-top: 20px;">
+        @foreach (var entry in Model)
+        {
+            var game = entry.Game;
+            var score = entry.UserScore;
+
+            <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                <h3>
+                    <a asp-controller="Dashboard" asp-action="Game" asp-route-id="@game.id">
+                        @game.name
+                    </a>
+                </h3>
+                <p>Year: @game.year</p>
+                <p>Console: @game.platform</p>
+                <p>Genre: @game.genre</p>
+                <p>Publisher: @game.publisher</p>
+
+                @if (score != null)
+                {
+                    <p><strong>Your Score:</strong> @score / 5</p>
+                }
+
+                <form asp-controller="Dashboard" asp-action="AddToBucketList" method="post" style="display:inline;">
+                    <input type="hidden" name="gameId" value="@game.id" />
+                    <button type="submit">Add To Bucket List</button>
+                    <br />
+                </form>
+                <br />
+                <form asp-controller="Dashboard" asp-action="RateGame" method="post">
+                    <input type="hidden" name="gameId" value="@game.id" />
+
+                    <select name="score">
+                        <option value="">Rate...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+
+                    <button type="submit">Rate</button>
+                </form>
+                <br />
+                <form asp-controller="Dashboard" asp-action="AddToFavorites" method="post" style="display:inline;">
+                    <input type="hidden" name="gameId" value="@game.id" />
+                    <button type="submit">Add To Favorites</button>
+                </form>
+
+            </div>
+        }
+    </div>
+}

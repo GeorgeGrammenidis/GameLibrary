@@ -1,0 +1,112 @@
+﻿@model Game
+
+@{
+    var reviews = ViewBag.Reviews ?? new List<dynamic>();
+    var ratingsOnly = ViewBag.RatingsOnly ?? new List<dynamic>();
+    var userRating = ViewBag.UserRating;
+    var averageScore = ViewBag.AverageScore;
+}
+
+<h2>@Model.name</h2>
+
+<p><strong>Year:</strong> @Model.year</p>
+<p><strong>Console:</strong> @Model.platform</p>
+<p><strong>Genre:</strong> @Model.genre</p>
+<p><strong>Publisher:</strong> @Model.publisher</p>
+
+<hr />
+
+@if (userRating != null)
+{
+    <p><strong>Your Rating:</strong> @userRating.score / 5</p>
+}
+else
+{
+    <p><strong>You haven't rated this game yet.</strong></p>
+}
+
+@if (averageScore != null)
+{
+    <p><strong>Average Rating:</strong> @averageScore.ToString("0.0") / 5</p>
+
+}
+else
+{
+    <p><strong>No ratings yet.</strong></p>
+}
+
+<hr />
+
+<h3>Write or Update Your Review</h3>
+
+<form asp-controller="Dashboard" asp-action="SubmitReview" method="post">
+    <input type="hidden" name="gameId" value="@Model.id" />
+
+    <label>Score:</label>
+    <select name="score" required>
+        <option value="">Select rating</option>
+        @for (int i = 1; i <= 5; i++)
+        {
+            <option value="@i" selected="@(userRating?.score == i)">
+                @i
+            </option>
+        }
+    </select>
+
+    <br /><br />
+
+    <textarea name="review" placeholder="Write your review here..." rows="4" style="width:100%;">@userRating?.review</textarea>
+
+    <br /><br />
+
+    <button type="submit">Submit Review</button>
+</form>
+
+<hr />
+
+<div style="display:flex; gap:40px;">
+
+    <div style="width:50%;">
+        <h3>User Reviews</h3>
+
+        @if (reviews.Count == 0)
+        {
+            <p>No reviews yet.</p>
+        }
+        else
+        {
+            foreach (var r in reviews)
+            {
+                <div style="border-bottom:1px solid #ccc; margin-bottom:10px;">
+                    <p>User @r.Username has to say:</p>
+                    <p>
+                        <strong>Score:</strong> @r.Rate.score / 5
+                    </p>
+                    <p>
+                        @r.Rate.review
+                    </p>
+                </div>
+            }
+        }
+    </div>
+
+    <div style="width:50%;">
+        <h3>Ratings Without Reviews</h3>
+
+        @if (ratingsOnly.Count == 0)
+        {
+            <p>No ratings yet.</p>
+        }
+        else
+        {
+            foreach (var r in ratingsOnly)
+            {
+                <p>User @r.Username rated this ⭐ @r.Rate.score / 5</p>
+            }
+        }
+    </div>
+
+</div>
+
+<br />
+
